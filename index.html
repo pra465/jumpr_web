@@ -10,7 +10,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap"
         rel="stylesheet">
-    <script src="https://cdn.counter.dev/script.js" data-id="fe43801a-3a23-4db5-9324-a9176ec6ebfd" data-utcoffset="6"></script>
+    <script src="https://cdn.counter.dev/script.js" data-id="fe43801a-3a23-4db5-9324-a9176ec6ebfd"
+        data-utcoffset="6"></script>
     <style>
         * {
             margin: 0;
@@ -1851,6 +1852,124 @@
                 }
             }
         }
+
+        /* Integration Steps */
+        .integration-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 740px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .integration-steps::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 40px;
+            bottom: 40px;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--border-accent) 20%, var(--border-accent) 80%, transparent);
+        }
+
+        .int-step {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding: 28px 0;
+            position: relative;
+        }
+
+        .int-step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(124, 107, 255, 0.18), rgba(124, 107, 255, 0.06));
+            border: 1px solid var(--border-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--accent-hi);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s var(--ease);
+        }
+
+        .int-step:hover .int-step-num {
+            background: linear-gradient(135deg, rgba(124, 107, 255, 0.35), rgba(124, 107, 255, 0.12));
+            box-shadow: 0 0 20px rgba(124, 107, 255, 0.3);
+        }
+
+        .int-step-body {
+            padding-top: 10px;
+            flex: 1;
+        }
+
+        .int-step-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-1);
+            margin-bottom: 6px;
+        }
+
+        .int-step-desc {
+            font-size: 13px;
+            color: var(--text-2);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .int-step-code {
+            display: inline-block;
+            background: rgba(124, 107, 255, 0.1);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--accent-hi);
+            margin-top: 10px;
+        }
+
+        .int-step-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 11px;
+            color: var(--c-green, #4ade80);
+            font-weight: 600;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .int-step-tag-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #4ade80;
+        }
+
+        @media (max-width: 640px) {
+            .integration-steps::before {
+                left: 22px;
+            }
+
+            .int-step-num {
+                width: 44px;
+                height: 44px;
+                font-size: 15px;
+            }
+        }
     </style>
 </head>
 
@@ -1870,6 +1989,7 @@
         <div class="nav-links">
             <a href="#features">features</a>
             <a href="#how">how it works</a>
+            <a href="#integrate">integrate</a>
             <a href="#faq">faq</a>
             <a href="#">github</a>
         </div>
@@ -2069,6 +2189,68 @@
                 <div class="feature-title">Works instantly</div>
                 <div class="feature-desc">Install, press the shortcut, done. No config files, no tray menus to dig
                     through.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integration Steps -->
+    <section class="section" id="integrate">
+        <div class="section-head reveal">
+            <div class="section-eyebrow">
+                <span class="section-eyebrow-dot"></span>
+                GET STARTED IN MINUTES
+            </div>
+            <h2 class="section-title">Integrate Jumpr <span class="accent">into your system.</span></h2>
+        </div>
+        <div class="integration-steps reveal">
+            <div class="int-step">
+                <div class="int-step-num">1</div>
+                <div class="int-step-body">
+                    <div class="int-step-title">Download the script for your OS <span class="int-step-tag"><span
+                                class="int-step-tag-dot"></span> free</span></div>
+                    <div class="int-step-desc">Grab the right file for your platform — a single Python script for Mac or
+                        an AutoHotkey script for Windows. No installer, no dependencies, no account required.</div>
+                    <div class="int-step-code">cursor-jump.py &nbsp;·&nbsp; cursor-jump.ahk</div>
+                </div>
+            </div>
+            <div class="int-step">
+                <div class="int-step-num">2</div>
+                <div class="int-step-body">
+                    <div class="int-step-title">Grant accessibility permissions</div>
+                    <div class="int-step-desc">On Mac, go to <strong>System Settings → Privacy & Security →
+                            Accessibility</strong> and add the script. On Windows, run the .ahk file as administrator
+                        once to register the hotkey.</div>
+                    <div class="int-step-code">System Settings → Privacy & Security → Accessibility</div>
+                </div>
+            </div>
+            <div class="int-step">
+                <div class="int-step-num">3</div>
+                <div class="int-step-body">
+                    <div class="int-step-title">Run the script</div>
+                    <div class="int-step-desc">Launch the script from Terminal (Mac) or double-click the .ahk file
+                        (Windows). It runs silently in the background — no tray icon, no menu bar clutter.</div>
+                    <div class="int-step-code">python3 cursor-jump.py</div>
+                </div>
+            </div>
+            <div class="int-step">
+                <div class="int-step-num">4</div>
+                <div class="int-step-body">
+                    <div class="int-step-title">Press the shortcut &amp; jump</div>
+                    <div class="int-step-desc">Hit <strong>⌘ + `</strong> on Mac or <strong>Ctrl + `</strong> on
+                        Windows. Your cursor teleports to the next screen instantly. On 3+ monitors it cycles through
+                        all screens in order.</div>
+                    <div class="int-step-code">⌘ + `&nbsp;&nbsp;/&nbsp;&nbsp;Ctrl + `</div>
+                </div>
+            </div>
+            <div class="int-step">
+                <div class="int-step-num">5</div>
+                <div class="int-step-body">
+                    <div class="int-step-title">(Optional) Auto-start on login</div>
+                    <div class="int-step-desc">On Mac, add the script to <strong>Login Items</strong> so it starts
+                        automatically. On Windows, place a shortcut in the Startup folder. Done — Jumpr is always ready.
+                    </div>
+                    <div class="int-step-code">System Settings → General → Login Items</div>
+                </div>
             </div>
         </div>
     </section>
@@ -2294,7 +2476,7 @@
                 const res = await fetch('https://api.counter.dev/stats?id=fe43801a-3a23-4db5-9324-a9176ec6ebfd');
                 const data = await res.json();
                 if (data.count) liveCount = data.count;
-            } catch (e) {}
+            } catch (e) { }
             animateCount(document.getElementById('dlCount'), liveCount, 1200);
         }
 
